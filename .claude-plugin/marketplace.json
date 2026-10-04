@@ -1,0 +1,8 @@
+{
+  "name": "kusatake-dot-dev",
+  "description": "KusatakeDotDev で使う Claude Code プラグイン集",
+  "owner": {
+    "name": "KusatakeDotDev"
+  },
+  "plugins": []
+}

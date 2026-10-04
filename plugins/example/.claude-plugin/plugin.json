@@ -1,0 +1,10 @@
+{
+  "name": "example",
+  "version": "0.1.0",
+  "description": "プラグイン作成の雛形となるサンプル（marketplace には掲載しない）",
+  "author": {
+    "name": "KusatakeDotDev"
+  },
+  "license": "Unlicense",
+  "keywords": ["example", "template"]
+}
