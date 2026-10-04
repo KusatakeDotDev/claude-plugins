@@ -1,45 +1,20 @@
-// marketplace とプラグインの整合性を検証する。
-// - marketplace.json の各エントリの source が存在し、plugin.json の name と一致すること
-// - `claude plugin validate` が marketplace ルートと plugins/ 以下の全プラグインで通ること
-//   （marketplace に掲載しない example なども検証対象に含める）
+// `claude plugin validate` を marketplace ルートと plugins/ 以下の全プラグインに対して実行する。
+// （marketplace に掲載しない example なども検証対象に含める）
+// marketplace.json と plugin.json の整合性は tests/marketplace.test.ts で検証する。
 
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
-type MarketplaceEntry = { name: string; source: string | Record<string, unknown> };
-type Marketplace = { name: string; plugins: MarketplaceEntry[] };
-type PluginManifest = { name: string };
+type Marketplace = { plugins: unknown[] };
 
 const root = path.resolve(import.meta.dirname, "..");
-const pluginsDir = path.join(root, "plugins");
-const errors: string[] = [];
 
-const readJson = async <T>(file: string): Promise<T> =>
-  JSON.parse(await readFile(file, "utf8")) as T;
+const marketplace = JSON.parse(
+  await readFile(path.join(root, ".claude-plugin", "marketplace.json"), "utf8"),
+) as Marketplace;
 
-const marketplace = await readJson<Marketplace>(
-  path.join(root, ".claude-plugin", "marketplace.json"),
-);
-
-for (const entry of marketplace.plugins) {
-  if (typeof entry.source !== "string") continue;
-  const pluginRoot = path.join(root, entry.source);
-  const manifestPath = path.join(pluginRoot, ".claude-plugin", "plugin.json");
-  if (!existsSync(manifestPath)) {
-    errors.push(`${entry.name}: ${manifestPath} が見つかりません`);
-    continue;
-  }
-  const manifest = await readJson<PluginManifest>(manifestPath);
-  if (manifest.name !== entry.name) {
-    errors.push(
-      `${entry.name}: marketplace のエントリ名と plugin.json の name (${manifest.name}) が一致しません`,
-    );
-  }
-}
-
-const pluginDirs = (await readdir(pluginsDir, { withFileTypes: true }))
+const pluginDirs = (await readdir(path.join(root, "plugins"), { withFileTypes: true }))
   .filter((dirent) => dirent.isDirectory())
   .map((dirent) => path.join("plugins", dirent.name));
 
@@ -49,22 +24,21 @@ const targets = [
   ...pluginDirs.map((target) => ({ target, strict: true })),
 ];
 
+const failures: string[] = [];
+
 for (const { target, strict } of targets) {
   const args = ["plugin", "validate", ...(strict ? ["--strict"] : []), target];
   console.log(`\n> claude ${args.join(" ")}`);
-  const result = spawnSync("claude", args, {
-    cwd: root,
-    stdio: "inherit",
-  });
+  const result = spawnSync("claude", args, { cwd: root, stdio: "inherit" });
   if (result.error) {
-    errors.push(`claude CLI を実行できません: ${result.error.message}`);
-    break;
+    console.error(`claude CLI を実行できません: ${result.error.message}`);
+    process.exit(1);
   }
-  if (result.status !== 0) errors.push(`${target}: claude plugin validate が失敗しました`);
+  if (result.status !== 0) failures.push(target);
 }
 
-if (errors.length > 0) {
-  console.error(`\n検証に失敗しました:\n${errors.map((e) => `  - ${e}`).join("\n")}`);
+if (failures.length > 0) {
+  console.error(`\n検証に失敗しました: ${failures.join(", ")}`);
   process.exit(1);
 }
 console.log("\n検証に成功しました");

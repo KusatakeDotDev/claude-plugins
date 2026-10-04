@@ -16,6 +16,8 @@ plugins/example/
 │   └── hooks.json         # SessionStart で scripts/session-start.ts を実行
 ├── scripts/
 │   └── session-start.ts   # hook 本体（TypeScript をそのまま node で実行）
+├── tests/
+│   └── session-start.test.ts  # hook のテスト（pnpm run test で実行）
 └── README.md
 ```
 
