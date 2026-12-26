@@ -5,9 +5,13 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 
-type MarketplaceEntry = { name: string; source: string | Record<string, unknown> };
+type MarketplaceEntry = {
+  name: string;
+  source: string | Record<string, unknown>;
+  version?: string;
+};
 type Marketplace = { name: string; plugins: MarketplaceEntry[] };
-type PluginManifest = { name: string };
+type PluginManifest = { name: string; version?: string };
 
 const root = path.resolve(import.meta.dirname, "..");
 
@@ -39,6 +43,15 @@ describe("marketplace.json", () => {
       it("plugin.json が存在し、name がエントリ名と一致する", () => {
         assert.ok(existsSync(manifestPath(pluginRoot)), `${manifestPath(pluginRoot)} がありません`);
         assert.equal(readJson<PluginManifest>(manifestPath(pluginRoot)).name, entry.name);
+      });
+
+      // version がないと commit ごとに更新が届き、タグとも対応しなくなる
+      it("version を plugin.json だけに書いている", () => {
+        assert.match(
+          readJson<PluginManifest>(manifestPath(pluginRoot)).version ?? "",
+          /^\d+\.\d+\.\d+$/,
+        );
+        assert.equal(entry.version, undefined);
       });
     });
   }

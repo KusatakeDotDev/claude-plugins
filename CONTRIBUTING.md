@@ -33,8 +33,25 @@ pnpm install
 pnpm run typecheck   # tsc による型チェック
 pnpm run test        # テスト
 pnpm run validate    # marketplace とプラグインの検証（claude plugin validate）
+pnpm run versions    # version の上げ忘れの検出
 pnpm run check       # 上記をまとめて実行
 ```
+
+## プラグインのバージョンを上げる
+
+プラグインの内容を変えたら、同じ PR で `plugins/<プラグイン名>/.claude-plugin/plugin.json` の `version` を上げます。
+`version` が変わらない限り、[利用者に更新が届かない](https://code.claude.com/docs/en/plugins/loading#how-claude-code-computes-the-version)ためです。
+上げ忘れは `pnpm run versions` が検出します。`README.md`、`CONTRIBUTING.md`、`tests/` だけの変更では、上げる必要はありません。
+
+| 桁 | 上げる場面 |
+|---|---|
+| メジャー | 今までの使い方ができなくなる（スキル名の変更や削除、必要な Node.js の引き上げなど） |
+| マイナー | スキルや対応する文書の種類が増える、指示の変更で出力が変わる |
+| パッチ | 誤字や不具合の修正、依存の更新など、出力の方針が変わらない |
+
+0.x の間は、使い方が壊れる変更もマイナーで上げます。
+
+main にマージすると、CI が `<プラグイン名>--v<version>` のタグを付けます。タグは手で付けないでください。
 
 ## テスト
 
