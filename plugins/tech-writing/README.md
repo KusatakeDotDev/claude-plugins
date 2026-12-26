@@ -8,18 +8,19 @@
 claude plugin install tech-writing@kusatake-dot-dev
 ```
 
-「この機能の Design Doc を書いて」のように頼むと、スキルが自動で使われます。`/tech-writing:write` で明示的に呼び出すこともできます。
+「README を書いて」のように頼むと、スキルが自動で使われます。`/tech-writing:write` で明示的に呼び出すこともできます。
 
 利用する環境には、Node.js 22+ と npm が必要です。textlint とルールは、プラグインのインストール時に Claude Code が `package-lock.json` のとおりに取得します。
 
 ## 対応する文書
 
 - README
-- チュートリアル、ハウツー、リファレンス
-- Design Doc、ADR
+- チュートリアル、ハウツー、リファレンス、解説
 - 手順書・Runbook、ポストモーテム
 - リリースノート・CHANGELOG
 - GitHub の Issue、PR の説明、PR レビューのコメント
+
+Design Doc と ADR は、独立した文書としては扱いません。提案は Issue、決めた経緯は PR の説明、今も効いている理由と制約は解説に書きます。
 
 ## 構成
 
