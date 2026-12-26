@@ -5,7 +5,8 @@ KusatakeDotDev で使う Claude Code プラグイン集（plugin marketplace）
 ## 使い方
 
 ```sh
-claude plugin marketplace add KusatakeDotDev/claude-pluginsclaude plugin install <プラグイン名>@kusatake-dot-dev
+claude plugin marketplace add KusatakeDotDev/claude-plugins
+claude plugin install <プラグイン名>@kusatake-dot-dev
 ```
 
 ## リポジトリ構成
