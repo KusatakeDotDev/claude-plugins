@@ -1,0 +1,10 @@
+# https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # gh actions-lock もこの日数を読み、公開直後のリリースを通知する（止めはしない）
+    cooldown:
+      default-days: 3

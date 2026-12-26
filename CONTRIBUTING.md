@@ -68,6 +68,8 @@ gh actions-lock --verify   # CI と同じ検査
 
 作り直し忘れは、CI の `verify-lockfile` が検出します。`actions.lock` は手で編集しないでください。
 
+バージョンの更新は、Dependabot が週に 1 回 PR を作ります。`actions.lock` も同じ PR で更新されるため、上のコマンドを実行する必要はありません。
+
 ## テスト
 
 | 置き場所 | 対象 |
