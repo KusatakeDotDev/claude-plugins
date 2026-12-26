@@ -27,10 +27,14 @@ claude plugin install <プラグイン名>@kusatake-dot-dev
 
 ## 開発
 
-- Node.js 24（24.12 以降）
-- pnpm 11
+- Node.js 26
+- pnpm 12
 
-どちらも `package.json` の `devEngines` で宣言しており、pnpm が必要なバージョンを自動で取得します。
+どちらも `package.json` の `devEngines` で宣言しています。
+pnpm は、必要なバージョンを自動で取得します。
+Node.js は自分で用意してください。バージョンが合わないと `pnpm install` や `pnpm run` が失敗します。
+常に 26 系の最新パッチを使えるよう、`pnpm-lock.yaml` には Node.js のバージョンを固定していません。
+
 スクリプトは TypeScript で書き、Node.js の type stripping でコンパイルせずに実行します。
 
 ```sh
