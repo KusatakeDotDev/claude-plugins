@@ -10,7 +10,7 @@ claude plugin install tech-writing@kusatake-dot-dev
 
 「この機能の Design Doc を書いて」のように頼むと、スキルが自動で使われます。`/tech-writing:write` で明示的に呼び出すこともできます。
 
-利用する環境には、Node.js 22.12 以降と npm が必要です。textlint とルールは、プラグインのインストール時に Claude Code が `package-lock.json` のとおりに取得します。
+利用する環境には、Node.js 22+ と npm が必要です。textlint とルールは、プラグインのインストール時に Claude Code が `package-lock.json` のとおりに取得します。
 
 ## 対応する文書
 
