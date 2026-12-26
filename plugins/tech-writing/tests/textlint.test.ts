@@ -123,7 +123,7 @@ describe("textlint MCP サーバー", { timeout: 30_000 }, () => {
   });
 
   it("このプラグインの文書に、直すべき指摘がない", async () => {
-    const filePaths = globSync(["README.md", "skills/**/*.md"], { cwd: pluginRoot }).map((file) =>
+    const filePaths = globSync(["*.md", "skills/**/*.md"], { cwd: pluginRoot }).map((file) =>
       path.join(pluginRoot, file),
     );
     const { results } = (await callTool("lintFile", { filePaths })) as { results: LintResult[] };
