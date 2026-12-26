@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # pnpm run versions がリリース済みのタグと比べるため、全履歴とタグを取る
+          fetch-depth: 0
 
       # バージョンは package.json の devEngines.runtime から読む。
       # check-latest がないと、ランナーにキャッシュ済みの古いパッチが使われることがある
@@ -38,3 +40,31 @@ jobs:
         run: npm install --global --allow-scripts=@anthropic-ai/claude-code @anthropic-ai/claude-code@stable
 
       - run: pnpm run check
+
+  # plugin.json の version にまだタグがなければ、<プラグイン名>--v<version> のタグを付ける
+  tag:
+    needs: check
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      # タグを push するため、認証情報を残す
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          check-latest: true
+
+      - name: Install Claude Code
+        run: npm install --global --allow-scripts=@anthropic-ai/claude-code @anthropic-ai/claude-code@stable
+
+      - name: Tag new plugin versions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node scripts/versions.ts tag
