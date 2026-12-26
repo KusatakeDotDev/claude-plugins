@@ -4,5 +4,11 @@
   "owner": {
     "name": "KusatakeDotDev"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "tech-writing",
+      "source": "./plugins/tech-writing",
+      "description": "日本語の技術文書を書くためのスキルと、textlint（MCP）による機械的なチェック"
+    }
+  ]
 }

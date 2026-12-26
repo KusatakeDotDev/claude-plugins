@@ -1,0 +1,10 @@
+{
+  "name": "tech-writing",
+  "version": "0.1.0",
+  "description": "日本語の技術文書を書くためのスキルと、textlint（MCP）による機械的なチェック",
+  "author": {
+    "name": "KusatakeDotDev"
+  },
+  "license": "Unlicense",
+  "keywords": ["technical-writing", "documentation", "textlint", "japanese"]
+}

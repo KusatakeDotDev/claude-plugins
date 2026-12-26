@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "textlint": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/node_modules/textlint/bin/textlint.js",
+        "--mcp",
+        "--config",
+        "${CLAUDE_PLUGIN_ROOT}/.textlintrc.json",
+        "--rules-base-directory",
+        "${CLAUDE_PLUGIN_ROOT}/node_modules"
+      ]
+    }
+  }
+}

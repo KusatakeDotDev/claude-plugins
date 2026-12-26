@@ -1,0 +1,12 @@
+{
+  "name": "tech-writing",
+  "private": true,
+  "description": "tech-writing プラグインの textlint MCP サーバーが使う依存パッケージ",
+  "license": "Unlicense",
+  "type": "module",
+  "dependencies": {
+    "@textlint-ja/textlint-rule-preset-ai-writing": "^1.7.2",
+    "textlint": "^16.2.1",
+    "textlint-rule-preset-ja-technical-writing": "^12.1.0"
+  }
+}
