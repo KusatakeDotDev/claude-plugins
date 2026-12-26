@@ -11,6 +11,9 @@
         "preferInBody": "",
         "preferInList": "",
         "strict": false
+      },
+      "no-exclamation-question-mark": {
+        "allowFullWidthQuestion": true
       }
     }
   }

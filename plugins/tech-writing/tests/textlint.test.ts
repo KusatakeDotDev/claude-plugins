@@ -111,6 +111,17 @@ describe("textlint MCP サーバー", { timeout: 30_000 }, () => {
     assert.ok(mustFixRules(await lintText(`${dearu}\n運用は簡単です。\n`)).includes(rule));
   });
 
+  it("GitHub で使う Alerts と Conventional Comments の記法を受け入れる", async () => {
+    const text = [
+      "> [!WARNING]",
+      "> 既存のトークンは無効になります。",
+      "",
+      "question (non-blocking): この分岐は、どの場合に通りますか？",
+      "",
+    ].join("\n");
+    assert.deepEqual(mustFixRules(await lintText(text)), []);
+  });
+
   it("このプラグインの文書に、直すべき指摘がない", async () => {
     const filePaths = globSync(["README.md", "skills/**/*.md"], { cwd: pluginRoot }).map((file) =>
       path.join(pluginRoot, file),
