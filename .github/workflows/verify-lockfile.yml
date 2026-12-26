@@ -1,0 +1,22 @@
+# actions.lock がワークフローと合っているか、固定したコミットを上流で検証できるかを確かめる。
+# 失敗したときの直し方は CONTRIBUTING.md の「GitHub Actions のアクションを追加・更新する」を参照
+name: verify-lockfile
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/gh-actions-lock@verify/v0.5.1

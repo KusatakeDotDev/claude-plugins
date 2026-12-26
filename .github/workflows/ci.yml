@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
           # pnpm run versions がリリース済みのタグと比べるため、全履歴とタグを取る
@@ -25,13 +25,13 @@ jobs:
 
       # バージョンは package.json の devEngines.runtime から読む。
       # check-latest がないと、ランナーにキャッシュ済みの古いパッチが使われることがある
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: package.json
           check-latest: true
 
       # バージョンは package.json の devEngines.packageManager から読む
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: pnpm/action-setup@v6.1.1
 
       - run: pnpm install --frozen-lockfile
 
@@ -51,11 +51,11 @@ jobs:
       contents: write
     steps:
       # タグを push するため、認証情報を残す
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: package.json
           check-latest: true

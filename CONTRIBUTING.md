@@ -53,6 +53,23 @@ pnpm run check       # 上記をまとめて実行
 
 main にマージすると、CI が `<プラグイン名>--v<version>` のタグを付けます。タグは手で付けないでください。
 
+## GitHub Actions のアクションを追加・更新する
+
+アクションのコミットは `.github/workflows/actions.lock` で固定し、`uses:` には `v7.0.1` のような完全なバージョンのタグを書きます。
+実行されるのは、タグが指す先ではなく、[ロックしたコミット](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles#how-does-the-lockfile-work)です。
+
+ワークフローや `uses:` を追加・変更・削除したら、`actions.lock` を作り直し、同じコミットに含めます。
+
+```sh
+gh extension install github/gh-actions-lock   # 初回だけ
+gh actions-lock            # actions.lock を作り直す
+gh actions-lock --verify   # CI と同じ検査
+```
+
+作り直し忘れは、CI の `verify-lockfile` が検出します。`actions.lock` は手で編集しないでください。
+
+バージョンの更新は、Dependabot が週に 1 回 PR を作ります。`actions.lock` も同じ PR で更新されるため、上のコマンドを実行する必要はありません。
+
 ## テスト
 
 | 置き場所 | 対象 |
